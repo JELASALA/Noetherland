@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Section 1.5.3</title>
+
+<!--*************************************************************************************-->
+<!-- BEGIN scripting configurations and linkings for the MathJaX implementation of AMSLaTeX and Equation Numbering -->
+<script>
+// The following constants must be set for each new webpage: Ch=chapter, S=section, SS=sub-section
+const Ch = 1; const S = 5; const SS = 3;
+// The configuration declarations consist of two parts -- loader and startup
+MathJax = 	{
+// The loader "loads" the physics, tagformat, and color extension packages onto the LaTex converter
+// and specifies inline math delimiter substitutions and the AMS tag system for equation numbering
+			loader: {load: [ '[tex]/physics','[tex]/tagformat','[tex]/color' ] },
+					tex: { packages:
+							{ '[+]': ['physics','tagformat','color'] },
+							inlineMath: [ [ '$' , '$' ], [ '\ \(', '\ \)' ] ],
+							tags: 'ams',
+//Use the following tagformat for a page containing a "sub-section"
+							tagformat:
+						{ number: function (n) { return MathJax.config.section + '.' + SS + '.' + n; } }
+//Use Use the following tagformat for a page containing only a "section"
+//							tagformat:
+//							{ number: function (n) { return MathJax.config.section + '.' + n; } }
+					},
+// The startup configs set the equation counters to zero and order implementation when #MJ-rendering division
+// is compiled. This division prevents conflicts with the Top and Bottom Titlebars and Footer of the Content
+			startup: {typeset: false, pageReady()
+						{MathJax.config.section = Ch + '.' + S
+						 MathJax.startup.input[0].parseOptions.tags.counter = 0;
+						 MathJax.startup.input[0].parseOptions.tags.allCounter = 0;
+						 MathJax.typeset( [ '#MJ-rendering' ] );
+						 }
+					 }
+			};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script type="text/javascript"id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<!-- END scripting configurations and linkings for the MathJaX implementation of AMSLaTeX and Equation Numbering -->
+<!--*************************************************************************************-->
+<!-- BEGIN styling links -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<!-- <link rel="stylesheet" href="CSS_13.css">			 Use this link if working locally -->
+
+<link rel="stylesheet" href="https://noetherland.org/CSS_13.css">	 <!--Use this link if working
+																					 globally -->
+<!-- END styling links -->
+
+<!-- BEGIN EJSW calls to stored JS write files at GitHub -->
+<script type="text/javascript" src="https://noetherland.org/menu_chap0.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap1.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap2.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap3.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap4.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap5.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap6.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap7.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap8.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap9.js"></script>
+<!-- END EJSW calls to stored JS write files at GitHub -->
+
+</head>
+
+<body>
+
+<div class="sidenav"> 												<!-- BEGIN .sidenav -->
+	<p style="font-family: Cambria; font-size: 22px; color: black; text-align: center;">CONTENTS</p>
+	<script type="text/javascript">show(chap0);</script>
+	<script type="text/javascript">show(chap1);</script>
+	<script type="text/javascript">show(chap2);</script>
+	<script type="text/javascript">show(chap3);</script>
+	<script type="text/javascript">show(chap4);</script>
+	<script type="text/javascript">show(chap5);</script>
+	<script type="text/javascript">show(chap6);</script>
+	<script type="text/javascript">show(chap7);</script>
+	<script type="text/javascript">show(chap8);</script>
+	<script type="text/javascript">show(chap9);</script>
+</div>																<!-- END .sidenav -->
+
+<div class="container"> 											<!-- BEGIN .container -->
+	<div class="header">											<!-- BEGIN .header -->
+			<h1><em> NoetherLand</em></h1>
+			<ul>
+				<li style="float: right">
+					<a href="#EINSTEIN" style="color: yellow;  text-decoration: none;">
+						<em>"Make it as simple as possible, but not simpler." - A. Einstein</em>
+					</a>
+				</li>
+			</ul>
+	</div>															<!-- END .header -->
+
+	<div class="content"> 											<!-- BEGIN .content--> 
+		<div class="titlebar">										<!-- BEGIN TOP titlebar -->
+			<ul>
+				<li><a href="Previous test.html"><button> PREVIOUS </button></a></li>
+				<li style="float: right;"><a href="Next test.html"><button> NEXT </button></a></li>
+				<p style="font-family: Times; color: firebrick; font-size: 20px; margin: 5px; padding: 0px;"><strong>Section 1.5 - Tangent and Cotangent Spaces</strong></p>
+			</ul>
+		</div>														<!-- END TOP titlebar -->
+
+		<div id="MJ-rendering"> 									<!-- BEGIN MathJaX rendering -->
+
+<p align="center"><strong>Section 1.5.3 The Cotangent Space</strong></p>
+<p>The LLA to the function-field, those parallel blue lines, does not look like it is an element of a linear space at first glance to most.  In this section we will demonstrate that those parallel lines are indeed elements of a linear space, with some surprising properties.</p>
+<p>The first thing to remember from Sec 1.4 is that we really only need just two properly spaced<strong></strong>lines that replicate sufficiently to measure the associated tangent vector.  We then imagine these two line segments &quot;measuring&quot; the tangent vector by &quot;pac-man&quot; like jumps:</p>
+
+  <img src="Fig 1.5D-Function LLA spaces.jpg" alt="Covector Graphical Representation" class="imgcenter" width="40%">
+
+  <figcaption>Fig 1.5d. Covector Graphical "Pac-man" Representation</figcaption>
+  
+
+<p>We hold the red tangent vector fixed, and let the little parallel line segment jumps in parallel steps &quot;up&quot; the red arrow reporting back how many steps were parallel to the line segment spacing.  The three figures above would represent a partial measurement of &quot;3&quot;. The little carrot symbol indicates the direction of positive &quot;pac-man chomping.&quot;</p>
+<p>These sets of parallel lines with a specific spacing, which we've shown are the LLAs to a function-field map, were historically called &quot;covectors&quot; or  &quot;cotangent vectors.&quot;  The modern term is that these are &quot;1-forms.&quot;  This suggests accurately that there are 2-forms (little parallel planes), 3-forms (little boxes) and so on.  But the LLA to function map is a 1-form and all of 1-forms — LLAs to any and all function map contours that go through our manifold point — form a linear space called the <em>cotangent space</em><strong>.</strong></p>
+<p>We can demonstrate this property analogously to that for tangent vector space by finding basis elements for this new linear space from which we can build the 1-form we already know — those blue lines on the previous page. We start with function-fields $f\left( {x,y} \right) = x$ and $g\left( {x,y} \right) = y$.  We set $f$ equal to an integer in order to form contours:</p>
+<p> \begin{equation}f\left( {x,y} \right) = x = n\notag\end{equation}</p>
+<p> Since the coordinate <em>y</em> is allowed to take on any value our contours are vertical lines crossing the <em>x</em>-axis at each integer value, establishing the <em>covector basis</em> in the $x$-direction:</p>
+
+  <img src="Fig 1.5E-Covector Space Base Element.png" alt="Covector Space Base Element" class="imgcenter" width="35%">
+
+  <figcaption>Fig 1.5e. Covector Space Base Element</figcaption>
+  
+
+<p>Applying the magnified (derivative) coordinates:</p>
+\begin{equation}F\left( {{X^*},{Y^*}} \right) = x = {x_o} + \varepsilon {X^*} = \varepsilon N\notag\end{equation} 
+  Setting ${x_o} = 0$ place the LLA at the origin, producing:
+\begin{equation}{X^*} = N\notag\end{equation} 
+  A similar procedure will produce the following unsurprising result for <em>Y</em>:
+\begin{equation}{Y^*} = N\notag\end{equation} 
+  So our two basis covectors, which we will label for now $\left( {{e^1},{e^2}} \right)$ look like the following:
+
+  <img src="Fig 1.5F-Covector Space Base Elements.png" alt="Covector Space Base Elements" class="imgcenter" width="35%">
+
+  <figcaption>Fig 1.5f. Covector Space Base Elements</figcaption>
+  
+
+<p>The blue set is the basis covector in the &quot;${X^*}$-direction&quot; with vertical lines at <em>N</em> = 0 and N = 1 which we call ${e^1}$, and the green set is the basis covector in the &quot;${Y^*}$-direction&quot; and labeled ${e^2}$.  Recall that vector (linear) spaces are closed under addition and scalar multiplication.  Our vector and covector spaces are dual to each other, established at the same manifold point.  Such duality is enforced by the manner in which they interact with each other.  We define an operation called the <em>inner product</em> or <em>contraction</em>, symbolized as follows:</p>
+\begin{equation}\left\langle {{e^1},{e_1}} \right\rangle  = 1\;\;\;\;\;\;\;\;\;\;\left\langle {{e^1},{e_2}} \right\rangle  = 0\notag\end{equation}\begin{equation}\left\langle {{e^2},{e_1}} \right\rangle  = 0\;\;\;\;\;\;\;\;\;\;\left\langle {{e^2},{e_2}} \right\rangle  = 1\notag\end{equation}or compactly
+  \begin{equation}\left\langle {{e^i},{e_j}} \right\rangle  = \delta _j^1\notag\end{equation}Graphically:
+
+  <img src="Fig 1.5G-Basis Element Contractions.jpg" alt="Basis Element Contractions" class="imgcenter" width="65%">
+
+  <figcaption>Fig 1.5g. Basis Element Contractions</figcaption>
+  
+
+<p>In the last section we declared covector spacing to be 1 in the overlapping tangent/cotangent (linear) spaces when calculating the &ldquo;product&rdquo; of these two dual objects.  In fact, this derives from the contraction operation orthogonality relations above.  We can gain some intuition about the relationship by considering the graphical implementation of the following contractions:</p>
+\begin{equation}\left\langle {\frac{1}{2}{e^1},2{e_1}} \right\rangle  = \left\langle {2{e^1},\frac{1}{2}{e_1}} \right\rangle  = 1\notag\end{equation} 
+
+<p>Halving (doubling) the vector element requires a doubled (halved) covector element to achieve the same contracted value. This demonstrates how scalar multiplication of a covector (1-form) is represented graphically, somewhat counter-intuitively:  The smaller the covector coefficient the wider the spacing, and vice versa.  </p>
+
+  <img src="Fig 1.5HandI-Basis Element Duality.jpg" alt="Basis Element Duality" class="imgcenter" width="55%">
+
+  <figcaption>Fig 1.5h. Basis Element Duality</figcaption>
+  
+<p>Adding covectors is straightforward but also with some surprising results.  First, some nomenclature.  Typically covectors are symbolized with Greek letters and vectors with Latin letters.</p>
+
+  <img src="Fig 1.5J-Labeling Vectors and Covectors.png" alt="Labeling" class="imgcenter" width="35%">
+
+  <figcaption>Fig 1.5j. Labeling Vectors and Covectors</figcaption>
+
+<p>We have much experience adding components of normal vectors, but combining basis covectors is somewhat counterintuitive.  The contraction operation is useful in discovering this process.First consider a simple case: a vector decomposed into two components, contracted with a single covector component:</p>
+  \begin{equation}\left\langle {\omega ,a} \right\rangle  = \left\langle {{e^2},{e_1} + \;{e_2}} \right\rangle  = 0 + \left\langle {{e^2},\;{e_2}} \right\rangle  = 1\notag\end{equation}Graphically:
+  
+    <img src="Fig 1.5K-Contraction Case 1.jpg" alt="Contraction Case 1" class="imgcenter" width="40%">
+  <figcaption>Fig 1.5k. Contraction Case 1</figcaption>
+
+
+<p>The covector &ldquo;plucks out&rdquo; the component of the vector dual to the covector basis element.  Now consider the contraction of covector $\omega  = {e^1} + {e^2}$ with vector$\;a = {e_1}$:</p>
+
+\begin{equation}\left\langle {\omega ,a} \right\rangle  = \left\langle {{e^1} + {e^2},{e_1}} \right\rangle  = \left\langle {{e^1},{e_1}} \right\rangle  + \left\langle {{e^2},{e_1}} \right\rangle  = 1 + 0 = 1\;\notag\end{equation}
+
+  The vector &ldquo;plucks out&rdquo; only the component of the covector dual to its basis component.  Graphically we show the decomposition:
+  
+    
+    <img src="Fig 1.5L-Contraction Case 1 Decomposed.jpg" alt="Case 1 Decomposed" class="imgcenter" width="40%">
+  <figcaption>Fig 1.5l. Contraction Case 1 Decomposed</figcaption>
+
+
+<p>How would we construct and graphically represent the <u>composite</u> covector $\omega  = {e^1} + {e^2}$? Let us consider one more contraction to demonstrate:</p>
+\begin{equation}\left\langle {\omega ,a} \right\rangle  = \left\langle {{e^1} + {e^2},{e_1} + \;{e_2}} \right\rangle  = \left\langle {{e^1},{e_1}} \right\rangle  + \left\langle {{e^2},\;{e_2}} \right\rangle  = 1 + 1 = 2\notag\end{equation} 
+  Graphically this requires the following construction:
+     
+    <img src="Fig 1.5M-Contraction Case 2.jpg" alt="Case 2" class="imgcenter" width="40%">
+  <figcaption>Fig 1.5m. Contraction Case 2</figcaption>
+
+<p>This makes sense if you consider the covector contracted with either vector basis element.  You obtain 1.  And returning to our original <em>Fig 1.5j</em>: </p>
+
+  <img src="Fig 1.5J-Labeling Vectors and Covectors.png" alt="Labeling" class="imgcenter" width="35%">
+  <figcaption>Fig 1.5j. Labeling Vectors and Covectors</figcaption>
+
+<p>we see $\omega $ contracted with any of these vectors yields the same result.  Indeed, from <strong>Section 1.4</strong> we considered the contraction of this vector and this covector:</p>
+
+  <img src="Fig 1.5N-Original Vector Covector Example.jpg" alt="Original Vector Covector Example" class="imgcenter" width="55%">
+  <figcaption>Fig 1.5n. Original Vector / Covector Example</figcaption>
+
+<p>There we used the &ldquo;direction and magnitude projection&quot; method for vectors by finding the magnitude of the red arrow's projection &quot;along&quot;, i.e. perpendicular to, the blue lines, and then measured that projection using the blue lines spacing along that axis.  Now armed with our exposure to the graphical representations of basis elements for both vectors and covectors we are comfortable depicting the tangent vector and covector(s) on the same linear space, with the understanding they actually live in different, albeit dual, vector spaces.  We can imagine one &ldquo;attached to&rdquo; the other, with grids aligned. </p>
+
+<div>
+<p style="padding: 10px; border: 1px solid black;"> <strong>ASIDE</strong>:  The contraction or inner product is technically a &ldquo;pull-down&rdquo; operation that maps an $n$-form to an $\left( {n - 1} \right)$-form.  In our case the vector is pulling down a 1-form to a 0-form, <em>aka</em> a function (or number).</p>
+</div>
+
+<p>The tangent vector is expressed in $\left( {X,Y} \right)$ as </p>
+
+\begin{equation}V = 1{e_1} + 2{e_2} = {e_1} + 2{e_2}\notag\end{equation} 
+
+<p>The covector $\omega $ in the figure, aligned as it is at a ${45^{\text{o}}}$ angle in the rightmost figure, is obviously some multiple of ${e^1} + {e^2}$.  In order to establish that multiple we recall the spacing of a covector is determined by its action (contraction) on a vector perpendicular to its line structure.  In the examples above, the covector basis elements acted on their dual vector basis elements, which are of unit length.  Referring back to our geometry in establishing the blue covector above in Section 1.4 we should remember that the ${Y^*}$ spacing was fixed at 0.5=1/2.  Because our point of expansion sits on the ${45^{\text{o}}}$-axis of the grid, the ${X^*}$ was also fixed at 0.5=1/2.  If we reconfigure the previous figure we'll have something like this:</p>
+  
+    <img src="Fig 1.5O-Overlaid Vector and Covector Spaces.jpg" alt="Overlaid Vector and Covector Spaces" class="imgcenter" width="35%">
+  <figcaption>Fig 1.5o. Overlaid Vector and Covector Spaces</figcaption>
+
+<p>This represents $\nabla f$:</p>
+  \begin{equation}\nabla f = 2{e^1} + 2{e^2}\notag\end{equation} 
+
+We now calculate $V \cdot \nabla f$ using the contraction process:
+
+\begin{equation}V \cdot \nabla f \to \left\langle {V,\nabla f} \right\rangle  = \left\langle {{e_1} + 2{e_2},2{e^1} + 2{e^2}} \right\rangle \notag\end{equation}
+\begin{equation} = \left\langle {{e_1},2{e^1}} \right\rangle  + \left\langle {{e_1},2{e^2}} \right\rangle  + \left\langle {2{e_2},2{e^1}} \right\rangle  + \left\langle {2{e_2},2{e^2}} \right\rangle \notag\end{equation}
+\begin{equation} = 2\left\langle {{e_1},{e^1}} \right\rangle  + 2\left\langle {{e_1},{e^2}} \right\rangle  + 4\left\langle {{e_2},{e^1}} \right\rangle  + 4\left\langle {{e_2},{e^2}} \right\rangle \notag\end{equation}
+\begin{equation} = 2 \cdot 1 + 2 \cdot 0 + 4 \cdot 0 + 4 \cdot 1 = 6\notag\end{equation}
+  
+This running example was meant to help develop your understanding of the contraction operation graphically.  The risk is that we have focused on a single point in the manifold where a function-field and curve-path overlap.  In  succeeding sections we consider the process all along the curve.
+<br><br>
+	  </div> 														
+	<!-- END MJ-rendering--> 
+
+	<div class="titlebar">										<!-- BEGIN BOTTOM titlebar-->
+		<ul>
+			<li><a href="Previous test.html"><button> PREVIOUS </button></a></li>
+			<li style="float: right;"><a href="Next test.html"><button> NEXT </button></a></li>
+			<p style="font-family: Times; color: firebrick; font-size: 20px; margin: 5px; padding: 0px;"><strong>End of Section 1.5.3</strong></p>
+		</ul>
+	</div>														<!-- END BOTTOM titlebar -->
+
+
+	<div class="footer">										<!-- BEGIN .footer -->
+			<h1 style="color: #ffffff00; text-align: center;"><em>Spacer</em></h1><!--Transparent spacer -->
+			<ul>
+				<li>
+					<a href="#Copyright" style="color: yellow; text-decoration: none;">
+						&copy;  John E. LaSala and Bruce G. Oldaker
+					</a>
+				</li>
+			</ul>
+	</div>														<!-- END .footer -->
+
+	</div> 														<!-- END .content--> 
+</div>															<!-- END .container -->
+
+<!-- ************************************BEGIN JavaScripts***************************************** -->
+<script>
+/* Loop through all dropdown buttons to toggle between hiding and showing its dropdown content 
+   This allows the user to have multiple dropdowns without any conflict */
+var dropdown = document.getElementsByClassName("dropdown-btn");
+var i;
+
+for (i = 0; i < dropdown.length; i++) {
+  dropdown[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var dropdownContent = this.nextElementSibling;
+    if (dropdownContent.style.display === "block") {
+      dropdownContent.style.display = "none";
+    } else {
+      dropdownContent.style.display = "block";
+    }
+  });
+}
+</script>
+<script>
+// BEGIN JavaScript for accordion open and close //
+var acc = document.getElementsByClassName("accordion");
+var i;
+for (i = 0; i < acc.length; i++) {
+  acc[i].addEventListener("click", function() {
+    // Toggle between adding and removing the "active" class, to highlight the button that controls the panel //
+    this.classList.toggle("active");
+    // Toggle between hiding and showing the active panel //
+    var panel = this.nextElementSibling;
+    if (panel.style.display === "block") {
+      panel.style.display = "none";
+    } else {
+      panel.style.display = "block";
+    }
+  });
+}
+// END JavaScript for accordion open and close //
+</script>
+<!-- ************************************END JavaScripts***************************************** -->
+</body>
+</html> 

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Section 1.5.1</title>
+
+<!--*************************************************************************************-->
+<!-- BEGIN scripting configurations and linkings for the MathJaX implementation of AMSLaTeX and Equation Numbering -->
+<script>
+// The following constants must be set for each new webpage: Ch=chapter, S=section, SS=sub-section
+const Ch = 1; const S = 5; const SS = 1;
+// The configuration declarations consist of two parts -- loader and startup
+MathJax = 	{
+// The loader "loads" the physics, tagformat, and color extension packages onto the LaTex converter
+// and specifies inline math delimiter substitutions and the AMS tag system for equation numbering
+			loader: {load: [ '[tex]/physics','[tex]/tagformat','[tex]/color' ] },
+					tex: { packages:
+							{ '[+]': ['physics','tagformat','color'] },
+							inlineMath: [ [ '$' , '$' ], [ '\ \(', '\ \)' ] ],
+							tags: 'ams',
+//Use the following tagformat for a page containing a "sub-section"
+							tagformat:
+						{ number: function (n) { return MathJax.config.section + '.' + SS + '.' + n; } }
+//Use Use the following tagformat for a page containing only a "section"
+//							tagformat:
+//							{ number: function (n) { return MathJax.config.section + '.' + n; } }
+					},
+// The startup configs set the equation counters to zero and order implementation when #MJ-rendering division
+// is compiled. This division prevents conflicts with the Top and Bottom Titlebars and Footer of the Content
+			startup: {typeset: false, pageReady()
+						{MathJax.config.section = Ch + '.' + S
+						 MathJax.startup.input[0].parseOptions.tags.counter = 0;
+						 MathJax.startup.input[0].parseOptions.tags.allCounter = 0;
+						 MathJax.typeset( [ '#MJ-rendering' ] );
+						 }
+					 }
+			};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script type="text/javascript"id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<!-- END scripting configurations and linkings for the MathJaX implementation of AMSLaTeX and Equation Numbering -->
+<!--*************************************************************************************-->
+<!-- BEGIN styling links -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<!-- <link rel="stylesheet" href="CSS_13.css">			 Use this link if working locally -->
+
+<link rel="stylesheet" href="https://noetherland.org/CSS_13.css">	 <!--Use this link if working
+																					 globally -->
+<!-- END styling links -->
+
+<!-- BEGIN EJSW calls to stored JS write files at GitHub -->
+<script type="text/javascript" src="https://noetherland.org/menu_chap0.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap1.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap2.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap3.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap4.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap5.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap6.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap7.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap8.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap9.js"></script>
+<!-- END EJSW calls to stored JS write files at GitHub -->
+
+</head>
+
+<body>
+
+<div class="sidenav"> 												<!-- BEGIN .sidenav -->
+	<p style="font-family: Cambria; font-size: 22px; color: black; text-align: center;">CONTENTS</p>
+	<script type="text/javascript">show(chap0);</script>
+	<script type="text/javascript">show(chap1);</script>
+	<script type="text/javascript">show(chap2);</script>
+	<script type="text/javascript">show(chap3);</script>
+	<script type="text/javascript">show(chap4);</script>
+	<script type="text/javascript">show(chap5);</script>
+	<script type="text/javascript">show(chap6);</script>
+	<script type="text/javascript">show(chap7);</script>
+	<script type="text/javascript">show(chap8);</script>
+	<script type="text/javascript">show(chap9);</script>
+</div>																<!-- END .sidenav -->
+
+<div class="container"> 											<!-- BEGIN .container -->
+	<div class="header">											<!-- BEGIN .header -->
+			<h1><em> NoetherLand</em></h1>
+			<ul>
+				<li style="float: right">
+					<a href="#EINSTEIN" style="color: yellow;  text-decoration: none;">
+						<em>"Make it as simple as possible, but not simpler." - A. Einstein</em>
+					</a>
+				</li>
+			</ul>
+	</div>															<!-- END .header -->
+
+	<div class="content"> 											<!-- BEGIN .content--> 
+		<div class="titlebar">										<!-- BEGIN TOP titlebar -->
+			<ul>
+				<li><a href="Previous test.html"><button> PREVIOUS </button></a></li>
+				<li style="float: right;"><a href="Next test.html"><button> NEXT </button></a></li>
+				<p style="font-family: Times; color: firebrick; font-size: 20px; margin: 5px; padding: 0px;"><strong>Section 1.5 - Tangent and Cotangent Spaces</strong></p>
+			</ul>
+		</div>														<!-- END TOP titlebar -->
+
+		<div id="MJ-rendering"> 									<!-- BEGIN MathJaX rendering -->
+
+<p align="center"><strong>Section 1.5.1 Review</strong></p>
+<p>The previous section introduced the algebraic and geometrical representations of LLAs in the context of the composition of a function-field map, $f$, and a curve-path map, $\gamma $:</p>
+<p>\begin{equation}\left( {f \circ \gamma } \right)\left( s \right) = f\left( {x\left( s \right),y\left( s \right)} \right) = f\left( {{x_o},{y_o}} \right) + s{\left( {\frac{{\partial f}}{{\partial x}}\frac{{dx}}{{ds}} + \frac{{\partial f}}{{\partial y}}\frac{{dy}}{{ds}}} \right)_o}\notag\end{equation}</p>
+<p>This can be rearranged to reveal the LLA for the entire composition mapping:</p>
+<p>\begin{equation}\frac{{f\left( {x\left( s \right),y\left( s \right)} \right) - f\left( {{x_o},{y_o}} \right)}}{s} = {\left( {\frac{{\partial f}}{{\partial x}}\frac{{dx}}{{ds}} + \frac{{\partial f}}{{\partial y}}\frac{{dy}}{{ds}}} \right)_o}\notag\end{equation}<strong> </strong><br>
+  which in the limit as $s \to 0$ becomes<br>
+  \begin{equation}{\left( {\frac{{df}}{{ds}}} \right)_o} = {\left( {\frac{{\partial f}}{{\partial x}}\frac{{dx}}{{ds}} + \frac{{\partial f}}{{\partial y}}\frac{{dy}}{{ds}}} \right)_o} = \vec V \cdot \vec \nabla f\label{A}\end{equation}<strong></strong></p>
+<p>In calculus this is called the <em>directional derivative</em> $\vec V \cdot \vec \nabla f$ at a single point of the manifold <em>P</em> @ $\left( {{x_o},{y_o}} \right) = \left( {x\left( {s = 0} \right),y\left( {s = 0} \right)} \right)$.  We then showed if we rearrange the right hand side of this expression as follows:</p>
+<p align="center">\begin{equation}\left( {\frac{{dx}}{{ds}},\frac{{dy}}{{ds}}} \right) \cdot \left( {\frac{{\partial f}}{{\partial x}},\frac{{\partial f}}{{\partial y}}} \right) \label{B}\end{equation}<strong></strong></p>
+we could separate the LLA of the curve-path (first set of parentheses) and the LLA of the function-field (second set of parentheses) into what appear to be vector components in some sort of space of derivatives or rates $\left( {X,Y} \right)$ and $\left( {{X^*},{Y^*}} \right)$, respectively, attached to the manifold at $\left( {{x_o},{y_o}} \right)$.  We also developed a graphical representations of the symbols inside each set of parentheses for our ongoing example:
+<br><br>
+  <img src="Fig 1.5A-LLAs in separate spaces.jpg" alt="Separate LLAs" class="imgcenter" width="50%">
+
+  <figcaption>Fig 1.5a. LLA Vector and Covector Spaces</figcaption>
+  <br>
+The red arrow represents the LLA to the curve map.  The set of parallel blue lines (with the pac-man symbol) represents the LLA to the function map.  We then showed that the &quot;product&quot; of the two LLAs as indicated by the &quot;$\left( , \right)\cdot \left( , \right)$&quot; depends on the component of the red arrow that was perpendicular to the blue lines.  The component parallel to the blue lines had no effect on the answer.  These observations indicate that this &quot;product&quot; is <em>not</em> the &quot;normal&quot; scalar dot product from calculus where perpendicular objects produce scalar products of zero and parallel objects produce scalar products of a maximum value.
+<p>Note we formally use different coordinates for the vector and covector spaces, as suggested in the figures above.  The two spaces are clearly related and although it is possible to keep both LLAs/derivative in the same space, it proves to be useful to separate them as we will see in the next few sub-sections.</p>
+	  </div> 														
+	<!-- END MJ-rendering--> 
+
+	<div class="titlebar">										<!-- BEGIN BOTTOM titlebar-->
+		<ul>
+			<li><a href="Previous test.html"><button> PREVIOUS </button></a></li>
+			<li style="float: right;"><a href="Next test.html"><button> NEXT </button></a></li>
+			<p style="font-family: Times; color: firebrick; font-size: 20px; margin: 5px; padding: 0px;"><strong>End of Section 1.5.1</strong></p>
+		</ul>
+	</div>														<!-- END BOTTOM titlebar -->
+
+
+	<div class="footer">										<!-- BEGIN .footer -->
+			<h1 style="color: #ffffff00; text-align: center;"><em>Spacer</em></h1><!--Transparent spacer -->
+			<ul>
+				<li>
+					<a href="#Copyright" style="color: yellow; text-decoration: none;">
+						&copy;  John E. LaSala and Bruce G. Oldaker
+					</a>
+				</li>
+			</ul>
+	</div>														<!-- END .footer -->
+
+	</div> 														<!-- END .content--> 
+</div>															<!-- END .container -->
+
+<!-- ************************************BEGIN JavaScripts***************************************** -->
+<script>
+/* Loop through all dropdown buttons to toggle between hiding and showing its dropdown content 
+   This allows the user to have multiple dropdowns without any conflict */
+var dropdown = document.getElementsByClassName("dropdown-btn");
+var i;
+
+for (i = 0; i < dropdown.length; i++) {
+  dropdown[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var dropdownContent = this.nextElementSibling;
+    if (dropdownContent.style.display === "block") {
+      dropdownContent.style.display = "none";
+    } else {
+      dropdownContent.style.display = "block";
+    }
+  });
+}
+</script>
+<script>
+// BEGIN JavaScript for accordion open and close //
+var acc = document.getElementsByClassName("accordion");
+var i;
+for (i = 0; i < acc.length; i++) {
+  acc[i].addEventListener("click", function() {
+    // Toggle between adding and removing the "active" class, to highlight the button that controls the panel //
+    this.classList.toggle("active");
+    // Toggle between hiding and showing the active panel //
+    var panel = this.nextElementSibling;
+    if (panel.style.display === "block") {
+      panel.style.display = "none";
+    } else {
+      panel.style.display = "block";
+    }
+  });
+}
+// END JavaScript for accordion open and close //
+</script>
+<!-- ************************************END JavaScripts***************************************** -->
+</body>
+</html> 
