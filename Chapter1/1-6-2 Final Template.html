@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Section 1.6.2</title>
+
+<!--*************************************************************************************-->
+<!-- BEGIN scripting configurations and linkings for the MathJaX implementation of AMSLaTeX and Equation Numbering -->
+<script>
+// The following constants must be set for each new webpage: Ch=chapter, S=section, SS=sub-section
+const Ch = 1; const S = 6; const SS = 2;
+// The configuration declarations consist of two parts -- loader and startup
+MathJax = 	{
+// The loader "loads" the physics, tagformat, and color extension packages onto the LaTex converter
+// and specifies inline math delimiter substitutions and the AMS tag system for equation numbering
+			loader: {load: [ '[tex]/physics','[tex]/tagformat','[tex]/color' ] },
+					tex: { packages:
+							{ '[+]': ['physics','tagformat','color'] },
+							inlineMath: [ [ '$' , '$' ], [ '\ \(', '\ \)' ] ],
+							tags: 'ams',
+//Use the following tagformat for a page containing a "sub-section"
+							tagformat:
+						{ number: function (n) { return MathJax.config.section + '.' + SS + '.' + n; } }
+//Use Use the following tagformat for a page containing only a "section"
+//							tagformat:
+//							{ number: function (n) { return MathJax.config.section + '.' + n; } }
+					},
+// The startup configs set the equation counters to zero and order implementation when #MJ-rendering division
+// is compiled. This division prevents conflicts with the Top and Bottom Titlebars and Footer of the Content
+			startup: {typeset: false, pageReady()
+						{MathJax.config.section = Ch + '.' + S
+						 MathJax.startup.input[0].parseOptions.tags.counter = 0;
+						 MathJax.startup.input[0].parseOptions.tags.allCounter = 0;
+						 MathJax.typeset( [ '#MJ-rendering' ] );
+						 }
+					 }
+			};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script type="text/javascript"id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<!-- END scripting configurations and linkings for the MathJaX implementation of AMSLaTeX and Equation Numbering -->
+<!--*************************************************************************************-->
+<!-- BEGIN styling links -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<!-- <link rel="stylesheet" href="CSS_13.css">			 Use this link if working locally -->
+
+<link rel="stylesheet" href="https://noetherland.org/CSS_13.css">	 <!--Use this link if working
+																					 globally -->
+                                                                                     <style>
+table, th, td {
+  border:1px solid black;
+  border-collapse: collapse;
+}
+</style>
+<!-- END styling links -->
+
+<!-- BEGIN EJSW calls to stored JS write files at GitHub -->
+<script type="text/javascript" src="https://noetherland.org/menu_chap0.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap1.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap2.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap3.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap4.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap5.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap6.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap7.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap8.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap9.js"></script>
+<!-- END EJSW calls to stored JS write files at GitHub -->
+
+</head>
+
+<body>
+
+<div class="sidenav"> 												<!-- BEGIN .sidenav -->
+	<p style="font-family: Cambria; font-size: 22px; color: black; text-align: center;">CONTENTS</p>
+	<script type="text/javascript">show(chap0);</script>
+	<script type="text/javascript">show(chap1);</script>
+	<script type="text/javascript">show(chap2);</script>
+	<script type="text/javascript">show(chap3);</script>
+	<script type="text/javascript">show(chap4);</script>
+	<script type="text/javascript">show(chap5);</script>
+	<script type="text/javascript">show(chap6);</script>
+	<script type="text/javascript">show(chap7);</script>
+	<script type="text/javascript">show(chap8);</script>
+	<script type="text/javascript">show(chap9);</script>
+</div>																<!-- END .sidenav -->
+
+<div class="container"> 											<!-- BEGIN .container -->
+	<div class="header">											<!-- BEGIN .header -->
+			<h1><em> NoetherLand</em></h1>
+			<ul>
+				<li style="float: right">
+					<a href="#EINSTEIN" style="color: yellow;  text-decoration: none;">
+						<em>"Make it as simple as possible, but not simpler." - A. Einstein</em>
+					</a>
+				</li>
+			</ul>
+	</div>															<!-- END .header -->
+
+	<div class="content"> 											<!-- BEGIN .content--> 
+		<div class="titlebar">										<!-- BEGIN TOP titlebar -->
+			<ul>
+				<li><a href="Previous test.html"><button> PREVIOUS </button></a></li>
+				<li style="float: right;"><a href="Next test.html"><button> NEXT </button></a></li>
+				<p style="font-family: Times; color: firebrick; font-size: 20px; margin: 5px; padding: 0px;"><strong>Section 1.6 – Motion</strong></p>
+			</ul>
+		</div>														<!-- END TOP titlebar -->
+
+	<div id="MJ-rendering"> 									<!-- BEGIN MathJaX rendering -->
+
+<p align="center"><strong>Section 1.6.2 Continuous Transformation Groups </strong></p>
+
+
+<p>We begin with the notion of <em>change of variables</em>; algebraic expressions that like these formal statements:</p>
+
+<p>\begin{equation}\tilde x = {\Xi ^{\left( 1 \right)}}\left( {x,y} \right)\;\;\;\;\;{\text{and}}\;\;\;\tilde y = {\Xi ^{\left( 2 \right)}}\left( {x,y} \right)\notag\end{equation}</p>
+
+<p>for some unspecified but presumably &quot;well-behaved&quot; functions ${\Xi ^{\left( i \right)}}$.  Well-behaved means that if we are going to use these expressions to perform a &quot;change of variables&quot; from $\left( {x,y} \right)$, the &quot;old&quot; variables, to $\left( {\tilde x,\tilde y} \right)$, the &quot;new&quot; variables, these functions must have inverses that allow us to solve those expression simultaneously for $x$ and $y$ in terms of $\tilde x$  and $\tilde y.$</p>
+
+<p>There is one other nice property for these functions we demand.  We want to be able to &quot;turn them on&quot; and &quot;turn them off&quot; with infinite precision.  Lie decided to do this by adding a &quot;parameter&quot; such as $\varepsilon $ to their arguments:
+  \begin{equation}\tilde x = {\Xi ^{\left( 1 \right)}}\left( {x,y,\varepsilon } \right)\;\;\;\;\;{\text{and}}\;\;\;\tilde y = {\Xi ^{\left( 2 \right)}}\left( {x,y,\varepsilon } \right)\notag\end{equation}</p>
+<p>(This was not Lie's invention; it was invented in another form by Lagrange about 1750 when he worked to improve Euler's first solution to the calculus of variations, which seeks to minimize an integral by varying in function in the integrand – we will see this process in Chapter 5.  Images of Euler and Lagrange are on the far right in our <em>NoetherLand</em> header with Euler the rightmost and Lagrange to his left.) </p>
+<p>In the introduction to <strong>Section 1.3</strong> we presented a simple translation group parallel to the x-axis which, using the new notation, looked like this:
+  \begin{equation}\tilde x = \Xi \left( {x,\varepsilon } \right) = x + \varepsilon \notag\end{equation}</p>
+
+<p>We inched along this path with each step an infinitesimal distance $\varepsilon $.  In $n$ steps we progressed to point $\tilde x\left( n \right) = {x_o} + n\varepsilon $ with the obvious notation for initial and current positions.</p>
+
+<p align="center"><img src="Fig 1.3B-inchie2.png" alt="1.6.2A" class="imgcenter" width="35%"><br>
+  <strong>Fig 1.6B-Inchie</strong></p>
+  
+<p>To enable moving along arbitrary paths we introduced an operator that, at least for the above example, generates the same result but in a way enabling generalization.</p>
+
+<p>\begin{equation}{x_{new}} = \left( {1 + \varepsilon \frac{\partial }{{\partial {x_{old}}}}} \right){x_{old}} = {x_{old}} + \varepsilon \notag\end{equation}</p>
+
+<p>Therefore we have something like this in our new notation:</p>
+
+<p>\begin{equation}\tilde x\left( n \right) = \left\{ {{{\left[ {\left( {1 + \varepsilon \frac{\partial }{{\partial x}}} \right)} \right]}^n}x} \right\}{|_{x = {x_o}}}\label{1621}\end{equation}
+  
+  which after $n$ steps will generate 
+  
+  \begin{equation}\tilde x\left( n \right) = {x_o} + n\varepsilon  \equiv {x_o} + {a_n}\notag\end{equation}</p>
+<div>
+
+
+<button class="accordion"><strong>Verify this result:</strong></button>
+<div class="panel">
+	<p style="padding: 10px; border: 1px solid black;">
+
+\begin{equation}\tilde x\left( 1 \right) = \left( {1 + \varepsilon \frac{\partial }{{\partial x}}} \right)x = x + \varepsilon \notag\end{equation}
+
+\begin{equation}\tilde x\left( 2 \right) = \left( {1 + \varepsilon \frac{\partial }{{\partial x}}} \right)\left( {1 + \varepsilon \frac{\partial }{{\partial x}}} \right)x = \left( {1 + \varepsilon \frac{\partial }{{\partial x}}} \right)\left( {x + \varepsilon } \right) = x + \varepsilon  + \varepsilon  = x + 2\varepsilon \notag\end{equation}
+
+\begin{equation} \ldots \notag\end{equation}
+
+\begin{equation}\tilde x\left( n \right) = {\left( {1 + \varepsilon \frac{\partial }{{\partial x}}} \right)^n}x = x + n\varepsilon \notag\end{equation} 
+
+	</p>
+</div> <!--End Accordion-->
+
+<p>To realize a finite result, $n$ must go to infinity at a rate that makes $n\varepsilon  \equiv a$ finite.  Since ${a_n}$ is arbitrary at this point, we have realized a continuous transformation, called the <em>translation<strong> </strong>group</em>.  This introduces us to the underlying theme of continuous group theory.</p>
+<p>Let&rsquo;s apply these concepts to our parabolic curve</p>
+
+<p>\begin{equation}x\left( s \right) = s + {x_o}\;\;\;\;\;\;\;\;\;\;{\text{and}}\;\;\;\;\;\;\;\;\;\;y\left( s \right) = s\left( {s + 2{x_o}} \right) + {y_o}\notag\end{equation}</p>
+
+<p>by first substituting an explicitly infinitesimal $\varepsilon $ for the arbitrary $s$ parameter:</p>
+
+<p>\begin{equation}\tilde x\left( 1 \right) = {x_o} + \varepsilon \;\;\;\;\;\;\;\;\;\;{\text{and}}\;\;\;\;\;\;\;\;\;\;\tilde y\left( 1 \right) = {y_o} + \varepsilon \left( {\varepsilon  + 2{x_o}} \right)\notag\end{equation}</p>
+
+<p>We repeat this to get the next infinitesimally close set of coordinates</p> 
+
+<p>\begin{equation}\tilde x\left( 2 \right) = \tilde x\left( 1 \right) + 
+\varepsilon \;\;\;\;\;\;\;\;\;\;\;{\text{and}}\;\;\;\;\;\;\;\tilde y\left( 2 \right) = \tilde y\left( 1 \right) + \varepsilon \left( {\varepsilon  + 2\tilde x\left( 1 \right)} \right)\notag\end{equation}</p>
+
+<p>which we could continue indefinitely.  For the translation example above we could easily guess the vector operator needed to generate the translation repeatedly, as in \eqref{1621}.  Later we show how this is done more generally.<br>
+
+<p align="center"><img src="Fig 1.4B-combined curve and function contours.jpg" alt="Image" class="imgcenter" width="35%"> <br>
+  <strong>Fig 1.6A-combined curve and function contours</strong></p>
+  
+<p>Meanwhile we need to clarify what we mean by continuous transformation <em>group</em>.</p>
+
+  
+ 
+  
+<p>&nbsp;</p>
+<p align="center"><br>
+  <strong>Bullet Comments:</strong>
+</p>
+<div>
+  <div id="block1">•</div>
+  <div id="block2">
+C1
+  </div>
+  <div id="block1">•</div>
+  <div id="block2">
+C2
+  </div>
+  <div id="block1">•</div>
+  <div id="block2">
+C3  
+  </div>
+</div>
+<br>
+
+Stuff
+
+<p style="padding: 15px; border: 2px solid black;"><!-- start box-->
+
+<strong>BOX:</strong>  
+
+Box stuff
+
+</p><!-- end box-->
+
+
+More stuff
+
+<br><br>
+<!--
+
+<button class="accordion"><strong>What about even-degree forms?</strong></button>
+<div class="panel">
+	<p style="padding: 10px; border: 1px solid black;">
+
+Content goes here. 
+
+	</p>
+</div>
+-->
+  
+  
+    </div> 														<!-- END MJ-rendering--> 
+
+	<div class="titlebar">										<!-- BEGIN BOTTOM titlebar-->
+		<ul>
+			<li><a href="Previous test.html"><button> PREVIOUS </button></a></li>
+			<li style="float: right;"><a href="Next test.html"><button> NEXT </button></a></li>
+			<p style="font-family: Times; color: firebrick; font-size: 20px; margin: 5px; padding: 0px;"><strong>End of Section 2.6</strong></p>
+		</ul>
+	</div>														<!-- END BOTTOM titlebar -->
+
+
+	<div class="footer">										<!-- BEGIN .footer -->
+			<h1 style="color: #ffffff00; text-align: center;"><em>Spacer</em></h1><!--Transparent spacer -->
+			<ul>
+				<li>
+					<a href="#Copyright" style="color: yellow; text-decoration: none;">
+						&copy;  John E. LaSala and Bruce G. Oldaker
+					</a>
+				</li>
+			</ul>
+	</div>														<!-- END .footer -->
+
+	</div> 														<!-- END .content--> 
+</div>															<!-- END .container -->
+
+<!-- ************************************BEGIN JavaScripts***************************************** -->
+<script>
+/* Loop through all dropdown buttons to toggle between hiding and showing its dropdown content 
+   This allows the user to have multiple dropdowns without any conflict */
+var dropdown = document.getElementsByClassName("dropdown-btn");
+var i;
+
+for (i = 0; i < dropdown.length; i++) {
+  dropdown[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var dropdownContent = this.nextElementSibling;
+    if (dropdownContent.style.display === "block") {
+      dropdownContent.style.display = "none";
+    } else {
+      dropdownContent.style.display = "block";
+    }
+  });
+}
+</script>
+<script>
+// BEGIN JavaScript for accordion open and close //
+var acc = document.getElementsByClassName("accordion");
+var i;
+for (i = 0; i < acc.length; i++) {
+  acc[i].addEventListener("click", function() {
+    // Toggle between adding and removing the "active" class, to highlight the button that controls the panel //
+    this.classList.toggle("active");
+    // Toggle between hiding and showing the active panel //
+    var panel = this.nextElementSibling;
+    if (panel.style.display === "block") {
+      panel.style.display = "none";
+    } else {
+      panel.style.display = "block";
+    }
+  });
+}
+// END JavaScript for accordion open and close //
+</script>
+<!-- ************************************END JavaScripts***************************************** -->
+</body>
+</html> 

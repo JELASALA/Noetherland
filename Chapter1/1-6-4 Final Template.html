@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Section 1.6.3</title>
+
+<!--*************************************************************************************-->
+<!-- BEGIN scripting configurations and linkings for the MathJaX implementation of AMSLaTeX and Equation Numbering -->
+<script>
+// The following constants must be set for each new webpage: Ch=chapter, S=section, SS=sub-section
+const Ch = 1; const S = 6; const SS = 4;
+// The configuration declarations consist of two parts -- loader and startup
+MathJax = 	{
+// The loader "loads" the physics, tagformat, and color extension packages onto the LaTex converter
+// and specifies inline math delimiter substitutions and the AMS tag system for equation numbering
+			loader: {load: [ '[tex]/physics','[tex]/tagformat','[tex]/color' ] },
+					tex: { packages:
+							{ '[+]': ['physics','tagformat','color'] },
+							inlineMath: [ [ '$' , '$' ], [ '\ \(', '\ \)' ] ],
+							tags: 'ams',
+//Use the following tagformat for a page containing a "sub-section"
+							tagformat:
+						{ number: function (n) { return MathJax.config.section + '.' + SS + '.' + n; } }
+//Use Use the following tagformat for a page containing only a "section"
+//							tagformat:
+//							{ number: function (n) { return MathJax.config.section + '.' + n; } }
+					},
+// The startup configs set the equation counters to zero and order implementation when #MJ-rendering division
+// is compiled. This division prevents conflicts with the Top and Bottom Titlebars and Footer of the Content
+			startup: {typeset: false, pageReady()
+						{MathJax.config.section = Ch + '.' + S
+						 MathJax.startup.input[0].parseOptions.tags.counter = 0;
+						 MathJax.startup.input[0].parseOptions.tags.allCounter = 0;
+						 MathJax.typeset( [ '#MJ-rendering' ] );
+						 }
+					 }
+			};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script type="text/javascript"id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<!-- END scripting configurations and linkings for the MathJaX implementation of AMSLaTeX and Equation Numbering -->
+<!--*************************************************************************************-->
+<!-- BEGIN styling links -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<!-- <link rel="stylesheet" href="CSS_13.css">			 Use this link if working locally -->
+
+<link rel="stylesheet" href="https://noetherland.org/CSS_13.css">	 <!--Use this link if working
+																					 globally -->
+                                                                                     <style>
+table, th, td {
+  border:1px solid black;
+  border-collapse: collapse;
+}
+</style>
+<!-- END styling links -->
+
+<!-- BEGIN EJSW calls to stored JS write files at GitHub -->
+<script type="text/javascript" src="https://noetherland.org/menu_chap0.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap1.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap2.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap3.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap4.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap5.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap6.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap7.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap8.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap9.js"></script>
+<!-- END EJSW calls to stored JS write files at GitHub -->
+
+</head>
+
+<body>
+
+<div class="sidenav"> 												<!-- BEGIN .sidenav -->
+	<p style="font-family: Cambria; font-size: 22px; color: black; text-align: center;">CONTENTS</p>
+	<script type="text/javascript">show(chap0);</script>
+	<script type="text/javascript">show(chap1);</script>
+	<script type="text/javascript">show(chap2);</script>
+	<script type="text/javascript">show(chap3);</script>
+	<script type="text/javascript">show(chap4);</script>
+	<script type="text/javascript">show(chap5);</script>
+	<script type="text/javascript">show(chap6);</script>
+	<script type="text/javascript">show(chap7);</script>
+	<script type="text/javascript">show(chap8);</script>
+	<script type="text/javascript">show(chap9);</script>
+</div>																<!-- END .sidenav -->
+
+<div class="container"> 											<!-- BEGIN .container -->
+	<div class="header">											<!-- BEGIN .header -->
+			<h1><em> NoetherLand</em></h1>
+			<ul>
+				<li style="float: right">
+					<a href="#EINSTEIN" style="color: yellow;  text-decoration: none;">
+						<em>"Make it as simple as possible, but not simpler." - A. Einstein</em>
+					</a>
+				</li>
+			</ul>
+	</div>															<!-- END .header -->
+
+	<div class="content"> 											<!-- BEGIN .content--> 
+		<div class="titlebar">										<!-- BEGIN TOP titlebar -->
+			<ul>
+				<li><a href="Previous test.html"><button> PREVIOUS </button></a></li>
+				<li style="float: right;"><a href="Next test.html"><button> NEXT </button></a></li>
+				<p style="font-family: Times; color: firebrick; font-size: 20px; margin: 5px; padding: 0px;"><strong>Section 1.6 – Motion</strong></p>
+			</ul>
+		</div>														<!-- END TOP titlebar -->
+
+	<div id="MJ-rendering"> 									<!-- BEGIN MathJaX rendering -->
+
+<p align="center"><strong>Section 1.6.4 Lie Transport Introduction </strong></p>
+
+We return now to the composition structure that underlies much of Chapter 1 and that will lead to a powerful process to generate finite transformations based on knowledge of the infinitesimal generator.  Recall we took the first order approximation of the composition
+
+\begin{equation}\left( {f \circ \gamma } \right)\left( \varepsilon  \right) = f\left( {\tilde x\left( \varepsilon  \right),\tilde y\left( \varepsilon  \right)} \right) = f\left( {{x_o},{y_o}} \right) + \varepsilon {\left( {\frac{{\partial f}}{{\partial x}}\frac{{d\tilde x}}{{d\varepsilon }} + \frac{{\partial f}}{{\partial y}}\frac{{d\tilde y}}{{d\varepsilon }}} \right)_{\varepsilon  = 0}} +  \ldots \notag\end{equation}
+  
+  whose LLA (lowest order term) led to the identification of
+  
+  \begin{equation}{\left( {\frac{{\partial f}}{{\partial x}}\frac{{d\tilde x}}{{d\varepsilon }} + \frac{{\partial f}}{{\partial y}}\frac{{d\tilde y}}{{d\varepsilon }}} \right)_{\varepsilon  = 0}} = {\left( {\frac{{df\left( {\tilde x\left( \varepsilon  \right),\tilde y\left( \varepsilon  \right)} \right)}}{{d\varepsilon }}} \right)_{\varepsilon  = 0}} = V\cdot \nabla \left( f \right) = V\left( f \right)\;\notag\end{equation}
+  
+  so
+  
+  \begin{equation}V\left( f \right) = {\left( {\frac{{df}}{{d\varepsilon }}} \right)_{\varepsilon  = 0}} = {\left( {\frac{{d\tilde x}}{{d\varepsilon }}\frac{\partial }{{\partial x}} + \frac{{d\tilde y}}{{d\varepsilon }}\frac{\partial }{{\partial y}}} \right)_{\varepsilon  = 0}}f\left( {x,y} \right)\notag\end{equation}
+
+Let us define coefficients
+
+\begin{equation}\xi \left( {x,y} \right) \equiv {\left( {\frac{{d\tilde x}}{{d\varepsilon }}} \right)_{\varepsilon  = 0}}\;\;{\text{and}}\;\;\;\eta \left( {x,y} \right) \equiv {\left( {\frac{{d\tilde y}}{{d\varepsilon }}} \right)_{\varepsilon  = 0}}\label{1641}\end{equation}
+  
+Then for our $n = 2$ system
+
+\begin{equation}V = \xi \left( {x,y} \right)\frac{\partial }{{\partial x}} + \;\eta \left( {x,y} \right)\frac{\partial }{{\partial y}}\notag\end{equation}
+
+
+The perceptive student will notice we have used the tilde over the independent variables when their dependence on the parameter is exhibited.  This simply reminds us that these are the transformed coordinates.  We now return to
+\begin{equation}f\left( {\tilde x\left( \varepsilon  \right),\tilde y\left( \varepsilon  \right)} \right)\notag\end{equation}
+
+and carry out a full Taylor series expansion about $f\left( {{x_o},{y_o}} \right)$
+
+\begin{equation}f\left( {\tilde x\left( \varepsilon  \right),\tilde y\left( \varepsilon  \right)} \right) = {\left( {f\left( {\tilde x\left( \varepsilon  \right),\tilde y\left( \varepsilon  \right)} \right)} \right)_{\varepsilon  = 0}} + \varepsilon {\left( {\frac{{df}}{{d\varepsilon }}} \right)_{\varepsilon  = 0}} + \frac{{{\varepsilon ^2}}}{{2!}}{\left( {\frac{{{d^2}f}}{{d{\varepsilon ^2}}}} \right)_{\varepsilon  = 0}} +  \cdots \notag\end{equation} 
+  
+\begin{equation} = {\left( {f\left( {\tilde x\left( \varepsilon  \right),\tilde y\left( \varepsilon  \right)} \right)} \right)_{\varepsilon  = 0}} + \varepsilon {\left( {V\left( f \right)} \right)_{\varepsilon  = 0}} + \frac{{{\varepsilon ^2}}}{{2!}}{\left( {{V^2}\left( f \right)} \right)_{\varepsilon  = 0}} +  \cdots \notag\end{equation}</p>
+
+Now comes the crucial step.  $f{\left( {\tilde x\left( \varepsilon  \right),\tilde y\left( \varepsilon  \right)} \right)_{\varepsilon  = 0}}$ is just $f = f\left( {x,y} \right)$ without any substitution involving $\varepsilon $.
+
+
+
+Therefore, we can write
+  
+\begin{equation}\left( {f \circ \gamma } \right)\left( \varepsilon  \right) = f + \varepsilon V\left( f \right) + \frac{{{\varepsilon ^2}}}{{2!}}{V^2}\left( f \right) +  \cdots  = \left( {1 + \varepsilon V + \frac{{{\varepsilon ^2}}}{{2!}}{V^2} +  \cdots } \right)\left( f \right) = {e^{\varepsilon V}}\left( f \right) \notag\end{equation}
+
+or
+
+\begin{equation}f\left( {\tilde x\left( \varepsilon  \right),\tilde y\left( \varepsilon  \right)} \right) = {e^{\varepsilon V}}\left( f \right)\label{1642}\end{equation} 
+  
+
+We have shown that the infinitesimal vector generator (for our $n = 2$ case)
+
+
+\begin{equation}V = \xi \left( {x,y} \right)\frac{\partial }{{\partial x}} + \;\eta \left( {x,y} \right)\frac{\partial }{{\partial y}}\notag\end{equation}
+
+
+can generate the entire composed function, not limited to the vicinity of a starting point.  A special case will demonstrate the true power of this formulation.  For starters, let
+
+
+\begin{equation}f\left( {x,y} \right) = x\notag\end{equation}
+
+
+in \eqref{1642}. Then
+
+
+\begin{equation}f\left( {\tilde x\left( \varepsilon  \right),\tilde y\left( \varepsilon  \right)} \right) = \tilde x\left( \varepsilon  \right) = {e^{\varepsilon V}}\left( x \right)\label{1643}\end{equation}
+
+
+Now
+  \begin{equation}V = \xi \left( {x,y} \right)\frac{\partial }{{\partial x}} + \;\eta \left( {x,y} \right)\frac{\partial }{{\partial y}} = {\left( {\frac{{dx}}{{d\varepsilon }}} \right)_{\varepsilon  = 0}}\frac{\partial }{{\partial x}} + {\left( {\frac{{dy}}{{d\varepsilon }}} \right)_{\varepsilon  = 0}}\frac{\partial }{{\partial y}}\notag\end{equation}
+  
+
+
+If we use the parameterization of our parabola
+
+
+\begin{equation}\tilde x\left( \varepsilon  \right) = x + \varepsilon \;\;\;\;\;\;{\text{and}}\;\;\;\;\tilde y\left( \varepsilon  \right) = y + \varepsilon \left( {\varepsilon  + 2x} \right)\notag\end{equation}
+
+
+
+we can compute the coefficients
+
+\begin{equation}V = \left( 1 \right)\frac{\partial }{{\partial x}} + \left( {2x} \right)\frac{\partial }{{\partial y}}\notag\end{equation}
+
+Let us insert this into \eqref{1643}
+  
+  
+
+\begin{equation}\tilde x\left( \varepsilon  \right) = {e^{\varepsilon V}}\left( x \right) = \left( {1 + \varepsilon V + \frac{{{\varepsilon ^2}}}{{2!}}{V^2} +  \ldots } \right)x = x + \varepsilon \left( {\frac{\partial }{{\partial x}} + 2x\frac{\partial }{{\partial y}}} \right)x + \frac{{{\varepsilon ^2}}}{{2!}}\left( {\frac{\partial }{{\partial x}} + 2x\frac{\partial }{{\partial y}}} \right)\left( {\frac{\partial }{{\partial x}} + 2x\frac{\partial }{{\partial y}}} \right)x +  \ldots \notag\end{equation}
+
+
+<p>Only the first and second terms survive, yielding</p>
+
+
+\begin{equation}\tilde x\left( \varepsilon  \right) = x + \varepsilon \;\;\color{blue}\blacksquare \notag\end{equation}</p>
+
+as expected.  We next let 
+
+
+ \begin{equation}f\left( {x,y} \right) = y\notag\end{equation}
+  in \eqref{1642}.  
+  
+  Then
+  
+
+\begin{equation}f\left( {x\left( \varepsilon  \right),y\left( \varepsilon  \right)} \right) = \tilde y\left( \varepsilon  \right) = {e^{\varepsilon V}}\left( y \right)\notag\end{equation}
+
+
+Inserting:
+
+
+\begin{equation}\tilde y\left( \varepsilon  \right) = y + \varepsilon \left( {\frac{\partial }{{\partial x}} + 2x\frac{\partial }{{\partial y}}} \right)y + \frac{{{\varepsilon ^2}}}{{2!}}\left( {\frac{\partial }{{\partial x}} + 2x\frac{\partial }{{\partial y}}} \right)\left( {\frac{\partial }{{\partial x}} + 2x\frac{\partial }{{\partial y}}} \right)y +  \ldots \notag\end{equation}
+
+
+The first three terms survive:
+
+
+\begin{equation}\tilde y\left( \varepsilon  \right) = y + \varepsilon  + \frac{{{\varepsilon ^2}}}{{2!}}\left( {\frac{\partial }{{\partial x}} + 2x\frac{\partial }{{\partial y}}} \right)2x +  \ldots  = y + \varepsilon 2x + {\varepsilon ^2} = y + \varepsilon \left( {\varepsilon  + 2x} \right)\;\;\color{blue}\blacksquare \notag\end{equation}
+
+
+
+These results agree with (1.6.3.1).  We have come full circle while demonstrating the power of the infinitesimal vector generator.  We started with a parameterized curve from which we generated its tangent vector at an arbitrary point using \eqref{1641}.  Treating it then as an infinitesimal vector generator we employed \eqref{1642} to compute its &ldquo;integral curve,&rdquo; delivering the parameterized curve we started with.
+
+
+
+The operation $V\left( f \right)$ is a form of the <em>Lie Derivative</em>, which we will explore in more detail in <strong>…. [next section?]</strong>
+
+
+<br><br>
+  <button class="accordion"><strong>[Description].</strong></button>
+<div class="panel">
+	<p style="padding: 10px; border: 1px solid black;">
+
+[Accordian stuff]
+ 
+</div> <!--End Accordion--> 
+
+
+
+<p align="center"><br>
+  <strong>Bullet Comments:</strong>
+</p>
+<div>
+  <div id="block1">•</div>
+  <div id="block2">
+C1
+  </div>
+  <div id="block1">•</div>
+  <div id="block2">
+C2
+  </div>
+  <div id="block1">•</div>
+  <div id="block2">
+C3  
+  </div>
+</div>
+<br>
+
+Stuff
+
+<p style="padding: 15px; border: 2px solid black;"><!-- start box-->
+
+<strong>BOX:</strong>  
+
+Box stuff
+
+</p><!-- end box-->
+
+
+More stuff
+
+<br><br>
+<!--
+
+<button class="accordion"><strong>What about even-degree forms?</strong></button>
+<div class="panel">
+	<p style="padding: 10px; border: 1px solid black;">
+
+Content goes here. 
+
+	</p>
+</div>
+-->
+  
+  
+</div> 														<!-- END MJ-rendering--> 
+
+	<div class="titlebar">										<!-- BEGIN BOTTOM titlebar-->
+		<ul>
+			<li><a href="Previous test.html"><button> PREVIOUS </button></a></li>
+			<li style="float: right;"><a href="Next test.html"><button> NEXT </button></a></li>
+			<p style="font-family: Times; color: firebrick; font-size: 20px; margin: 5px; padding: 0px;"><strong>End of Section 2.6</strong></p>
+		</ul>
+	</div>														<!-- END BOTTOM titlebar -->
+
+
+	<div class="footer">										<!-- BEGIN .footer -->
+			<h1 style="color: #ffffff00; text-align: center;"><em>Spacer</em></h1><!--Transparent spacer -->
+			<ul>
+				<li>
+					<a href="#Copyright" style="color: yellow; text-decoration: none;">
+						&copy;  John E. LaSala and Bruce G. Oldaker
+					</a>
+				</li>
+			</ul>
+	</div>														<!-- END .footer -->
+
+	</div> 														<!-- END .content--> 
+</div>															<!-- END .container -->
+
+<!-- ************************************BEGIN JavaScripts***************************************** -->
+<script>
+/* Loop through all dropdown buttons to toggle between hiding and showing its dropdown content 
+   This allows the user to have multiple dropdowns without any conflict */
+var dropdown = document.getElementsByClassName("dropdown-btn");
+var i;
+
+for (i = 0; i < dropdown.length; i++) {
+  dropdown[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var dropdownContent = this.nextElementSibling;
+    if (dropdownContent.style.display === "block") {
+      dropdownContent.style.display = "none";
+    } else {
+      dropdownContent.style.display = "block";
+    }
+  });
+}
+</script>
+<script>
+// BEGIN JavaScript for accordion open and close //
+var acc = document.getElementsByClassName("accordion");
+var i;
+for (i = 0; i < acc.length; i++) {
+  acc[i].addEventListener("click", function() {
+    // Toggle between adding and removing the "active" class, to highlight the button that controls the panel //
+    this.classList.toggle("active");
+    // Toggle between hiding and showing the active panel //
+    var panel = this.nextElementSibling;
+    if (panel.style.display === "block") {
+      panel.style.display = "none";
+    } else {
+      panel.style.display = "block";
+    }
+  });
+}
+// END JavaScript for accordion open and close //
+</script>
+<!-- ************************************END JavaScripts***************************************** -->
+</body>
+</html> 
