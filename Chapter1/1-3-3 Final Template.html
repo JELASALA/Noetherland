@@ -157,12 +157,12 @@ which is Olver (1.12).  Please note that this technique of taking a derivative o
 is often called the local linear approximation (LLA) to the function $\Psi $ and ${\left. V \right|_{\left( {x,y} \right)}}$ in \eqref{1331} is the tangent vector at the point $\left( {x,y} \right)$, which gives the direction of the parameterization and how quickly it is changing at that point. <strong>This is Lie's infinitesimal approximation system in action [is it?].</strong>
     
 
-Applied to our running example this looks like:
+<p>Applied to our running example this looks like:</p>
     
     \begin{equation}{V_R} \equiv \frac{d}{{d\varepsilon }}{\left[ {\left( {\begin{array}{*{20}{c}}
     {\cos \varepsilon }&{ - \sin \varepsilon } \\ 
     {\sin \varepsilon }&{\cos \varepsilon } 
-    \end{array}} \right)\emptyset \left( {\begin{array}{*{20}{c}}
+    \end{array}} \right)\cdot \left( {\begin{array}{*{20}{c}}
     x \\ 
     y 
     \end{array}} \right)} \right]_{\varepsilon  \to 0}}\notag\end{equation}
@@ -171,13 +171,13 @@ Technically we should take the derivative before taking the limit on small param
     \begin{equation}{V_R} = {\left[ {\left( {\begin{array}{*{20}{c}}
     { - \sin \varepsilon }&{ - \cos \varepsilon } \\ 
     {\cos \varepsilon }&{ - \sin \varepsilon } 
-    \end{array}} \right)\emptyset \left( {\begin{array}{*{20}{c}}
+    \end{array}} \right)\cdot \left( {\begin{array}{*{20}{c}}
     x \\ 
     y 
     \end{array}} \right)} \right]_{\varepsilon  \to 0}} \to \left[ {\left( {\begin{array}{*{20}{c}}
     { - \varepsilon }&{ - 1} \\ 
     1&{ - \varepsilon } 
-    \end{array}} \right)\emptyset \left( {\begin{array}{*{20}{c}}
+    \end{array}} \right)\cdot \left( {\begin{array}{*{20}{c}}
     x \\ 
     y 
     \end{array}} \right)} \right]{|_{\varepsilon  \to 0}} = \left( {\begin{array}{*{20}{c}}
@@ -188,13 +188,13 @@ However, we may also take the perspective that all we really need is the leading
     \begin{equation}{V_R} = \frac{d}{{d\varepsilon }}{\left[ {\left( {\begin{array}{*{20}{c}}
     {1 - \frac{1}{2}{\varepsilon ^2}}&{ - \varepsilon } \\ 
     \varepsilon &{1 - \frac{1}{2}{\varepsilon ^2}} 
-    \end{array}} \right)\emptyset \left( {\begin{array}{*{20}{c}}
+    \end{array}} \right)\cdot \left( {\begin{array}{*{20}{c}}
     x \\ 
     y 
     \end{array}} \right)} \right]_{\varepsilon  \to 0}} = \left[ {\left( {\begin{array}{*{20}{c}}
     { - \varepsilon }&{ - 1} \\ 
     1&{ - \varepsilon } 
-    \end{array}} \right)\emptyset \left( {\begin{array}{*{20}{c}}
+    \end{array}} \right)\cdot \left( {\begin{array}{*{20}{c}}
     x \\ 
     y 
     \end{array}} \right)} \right]{|_{\varepsilon  \to 0}} = \left( {\begin{array}{*{20}{c}}
