@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Section 0.3.3</title>
+
+<!--*************************************************************************************-->
+<!-- BEGIN scripting configurations and linkings for the MathJaX implementation of AMSLaTeX and Equation Numbering -->
+<script>
+// The following constants must be set for each new webpage: Ch=chapter, S=section, SS=sub-section
+const Ch = 0; const S = 3; const SS = 3;
+// The configuration declarations consist of two parts -- loader and startup
+MathJax = 	{
+// The loader "loads" the physics, tagformat, and color extension packages onto the LaTex converter
+// and specifies inline math delimiter substitutions and the AMS tag system for equation numbering
+			loader: {load: [ '[tex]/physics','[tex]/tagformat','[tex]/color' ] },
+					tex: { packages:
+							{ '[+]': ['physics','tagformat','color'] },
+							inlineMath: [ [ '$' , '$' ], [ '\ \(', '\ \)' ] ],
+							tags: 'ams',
+//Use the following tagformat for a page containing a "sub-section"
+							tagformat:
+						{ number: function (n) { return MathJax.config.section + '.' + SS + '.' + n; } }
+//Use Use the following tagformat for a page containing only a "section"
+//							tagformat:
+//							{ number: function (n) { return MathJax.config.section + '.' + n; } }
+					},
+// The startup configs set the equation counters to zero and order implementation when #MJ-rendering division
+// is compiled. This division prevents conflicts with the Top and Bottom Titlebars and Footer of the Content
+			startup: {typeset: false, pageReady()
+						{MathJax.config.section = Ch + '.' + S
+						 MathJax.startup.input[0].parseOptions.tags.counter = 0;
+						 MathJax.startup.input[0].parseOptions.tags.allCounter = 0;
+						 MathJax.typeset( [ '#MJ-rendering' ] );
+						 }
+					 }
+			};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script type="text/javascript"id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<!-- END scripting configurations and linkings for the MathJaX implementation of AMSLaTeX and Equation Numbering -->
+<!--*************************************************************************************-->
+<!-- BEGIN styling links -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<!-- <link rel="stylesheet" href="CSS_13.css">			 Use this link if working locally -->
+
+<link rel="stylesheet" href="https://noetherland.org/CSS_13.css">	 <!--Use this link if working
+																					 globally -->
+                                                                                     <style>
+table, th, td {
+  border:1px solid black;
+  border-collapse: collapse;
+}
+</style>
+<!-- END styling links -->
+
+<!-- BEGIN EJSW calls to stored JS write files at GitHub -->
+<script type="text/javascript" src="https://noetherland.org/menu_chap0.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap1.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap2.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap3.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap4.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap5.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap6.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap7.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap8.js"></script>
+<script type="text/javascript" src="https://noetherland.org/menu_chap9.js"></script>
+<!-- END EJSW calls to stored JS write files at GitHub -->
+
+</head>
+
+<body>
+
+<div class="sidenav"> 												<!-- BEGIN .sidenav -->
+	<p style="font-family: Cambria; font-size: 22px; color: black; text-align: center;">CONTENTS</p>
+	<script type="text/javascript">show(chap0);</script>
+	<script type="text/javascript">show(chap1);</script>
+	<script type="text/javascript">show(chap2);</script>
+	<script type="text/javascript">show(chap3);</script>
+	<script type="text/javascript">show(chap4);</script>
+	<script type="text/javascript">show(chap5);</script>
+	<script type="text/javascript">show(chap6);</script>
+	<script type="text/javascript">show(chap7);</script>
+	<script type="text/javascript">show(chap8);</script>
+	<script type="text/javascript">show(chap9);</script>
+</div>																<!-- END .sidenav -->
+
+<div class="container"> 											<!-- BEGIN .container -->
+	<div class="header">											<!-- BEGIN .header -->
+			<h1><em> NoetherLand</em></h1>
+			<ul>
+				<li style="float: right">
+					<a href="#EINSTEIN" style="color: yellow;  text-decoration: none;">
+						<em>"Make it as simple as possible, but not simpler." - A. Einstein</em>
+					</a>
+				</li>
+			</ul>
+	</div>															<!-- END .header -->
+
+	<div class="content"> 											<!-- BEGIN .content--> 
+		<div class="titlebar">										<!-- BEGIN TOP titlebar -->
+			<ul>
+				<li><a href="Previous test.html"><button> PREVIOUS </button></a></li>
+				<li style="float: right;"><a href="Next test.html"><button> NEXT </button></a></li>
+				<p style="font-family: Times; color: firebrick; font-size: 20px; margin: 5px; padding: 0px;"><strong>Chapter 0 - Home</strong></p>
+			</ul>
+		</div>														<!-- END TOP titlebar -->
+
+<div id="MJ-rendering"> 									<!-- BEGIN MathJaX rendering -->
+
+<p align="center"><strong>Section 0.3.3:  Method of Characteristics</strong></p>
+
+Consider a first order partial differential equation (FOPDE) we need to solve, possibly with initial/boundary value conditions.  This situation will arise routinely when we seek solutions to PDEs based on one or more of the symmetry vectors (aka <strong><em>isovectors</em></strong>) we discover about them.  Such solutions arise by coupling some coordinates into new &ldquo;invariants&rdquo; or &ldquo;canonical&rdquo; variables via FOPDEs to which we apply the MOC.  This effectively reduces the number of independent variables enabling discovery of solutions embodying the symmetries invoked.
+
+Here we exhibit such FOPDEs with two independent variables, which easily generalize to more, and one dependent variable $u\left( {x,y} \right)$:
+<p>\begin{equation}a\left( {x,y,u} \right)\frac{{\partial u}}{{\partial x}} + b\left( {x,y,u} \right)\frac{{\partial u}}{{\partial y}} = c\left( {x,y,u} \right)\label{0331}\end{equation}
+
+The coefficients may depend on $u$ to any order, but not $u$–derivatives, which would make it non-linear.  
+So, this allows <strong>linear,</strong> <strong>semi-linear</strong> and <strong>quasi-linear</strong> FOPDEs.  Explicitly:
+
+<p>
+                                            Linear:                $a\left( {x,y} \right){u_x} + \;b\left( {x,y} \right){u_y} = {c_1}\left( {x,y} \right)u + {c_o}\left( {x,y} \right)$<br>
+
+                                            Semilinear:        $a\left( {x,y} \right){u_x} + \;b\left( {x,y} \right){u_y} = c\left( {x,y,u} \right)$<br>
+                                            Quasilinear:       $a\left( {x,y,u} \right){u_x} + \;b\left( {x,y,u} \right){u_y} = c\left( {x,y,u} \right)$</p>
+
+Rearranging \eqref{0331}
+    
+    \begin{equation}a\frac{{\partial u}}{{\partial x}} + b\frac{{\partial u}}{{\partial y}} - c = 0\notag\end{equation}
+    we can express it as
+    \begin{equation}\left( {a,b,c} \right)\cdot \left( {\frac{{\partial u}}{{\partial x}},\frac{{\partial u}}{{\partial y}}, - 1} \right) \equiv V\cdot \left( {\nabla u, - 1} \right) \equiv V\cdot \nabla f = 0\end{equation}
+
+    Here we have defined $V \equiv \left( {a,b,c} \right)$, identified the gradient of the dependent variable as
+    
+    \begin{equation}\nabla u = \left( {\frac{{\partial u}}{{\partial x}},\frac{{\partial u}}{{\partial y}}} \right)\notag\end{equation}
+    
+    and defined $\nabla f$, which can be interpreted as the gradient of the surface 
+    
+    \begin{equation}f\left( {x,y,u} \right) \equiv u\left( {x,y} \right) - u = 0\notag\end{equation}
+    
+    at a point $p\left( {x,y,u} \right)$:
+    
+    \begin{equation}\nabla f = \left( {\frac{\partial }{{\partial x}},\frac{\partial }{{\partial y}},\frac{\partial }{{\partial u}}} \right)\left( {u\left( {x,y} \right) - u} \right) = \left( {\frac{{\partial u}}{{\partial x}},\frac{{\partial u}}{{\partial y}}, - 1} \right)\; \;\color{blue}\blacksquare  \notag\end{equation}
+    
+<p>The gradient of a surface function at a point $p$ is normal to that surface at that point. </p>
+
+<p><img src="MOC-1.png" alt="Spaces" class="imgcenter" width="40%"></p>
+<figcaption><strong>Figure MOC-1</strong>  Gradient vector of a solution at a point.</figcaption>
+              
+
+How do we know that what we have defined as $\nabla f$ is indeed normal to the surface $S$?  Visit the box below for a detailed explanation if desired.
+<br><br>
+
+<button class="accordion"><strong>Normal to a Surface</strong></button>
+ 
+<div class="panel"> <!-- Needed for accordion effect -->
+	<div style="padding: 10px; border: 2px solid black;"><!--Must use <div> rather than <p> for this inside an accordion-->
+
+Imagine we have parameterized the surface with parameters $s\;{\text{and}}\;t$:  $f\left( {s,t} \right) = \left( {x\left( {s,t} \right),y\left( {s,t} \right),u\left( {s,t} \right)} \right)$:
+ 
+<img src="MOC-2.png" alt="Spaces" class="imgcenter" width="45%">
+	<div style="text-align: center;">
+		<em><strong>Figure MOC-2</strong>.  Parameterized surface.</em>
+	</div>
+<p>At any point we may compute the cross product of tangents to the parameterized curves, which of course lie on the surface at the point of interest:</p>
+
+
+\begin{equation}n = \frac{{\partial f}}{{\partial s}}  \times  \frac{{\partial f}}{{\partial t}}\notag\end{equation}
+
+The cross product will, therefore, be normal to the surface. Let’s try an example:
+
+\begin{equation}u\left( {x,y} \right) = {x^2} + {y^2}\notag\end{equation}
+Then
+\begin{equation}f\left( {x,y,u} \right) = {x^2} + {y^2} - u = 0\notag\end{equation}
+
+Parameterize:  $x = s,\;y = t$ so $u = {s^2} + {t^2}$:
+
+\begin{equation}f\left( {x\left( {s,t} \right),y\left( {s,t} \right),u\left( {s,t} \right)} \right) = \left( {s,t,{s^2} + {t^2}} \right)\notag\end{equation}
+
+\begin{equation}\frac{{\partial f}}{{\partial s}} = \left( {1,0,2s} \right)\;\;{\text{and}}\;\;\;\frac{{\partial f}}{{\partial t}} = \left( {0,1,2t} \right)\notag\end{equation}
+so
+\begin{equation}n = \frac{{\partial f}}{{\partial s}}\frac{{\partial f}}{{\partial t}} = \left| {\begin{array}{*{20}{c}}
+  i&j&k \\ 
+  1&0&{2s} \\ 
+  0&1&{2t} 
+\end{array}} \right| = \left( { - 2s, - 2t,1} \right)\notag\end{equation}
+
+Apart from an overall irrelevant negative sign this is the same result we obtain using
+
+\begin{equation}\nabla f = \left( {\frac{\partial }{{\partial x}},\frac{\partial }{{\partial y}},\frac{\partial }{{\partial u}}} \right)\left( {u\left( {x,y} \right) - u} \right) = \left( {\frac{{\partial u}}{{\partial x}},\frac{{\partial u}}{{\partial y}}, - 1} \right) = \left( {2x,2y, - 1} \right) \to  - \left( { - 2s, - 2t,1} \right)\;\;\color{blue}\blacksquare  \notag\end{equation}
+
+Below is a <em>Grapher</em> plot of the normal vector field in the vicinity of the surface (with an embedded curve for $t = s$).
+<img src="MOC-3.png" alt="Spaces" class="imgcenter" width="45%">
+
+	<div style="text-align: center;">
+		<em><strong>Figure MOC-3</strong>.  Surface normal vectors.</em>
+	</div>
+
+As it is hard to visually confirm normal orientation in 3D, we can plot a 2D version of this example with an arbitrary constant added to make a point:
+\begin{equation}u\left( x \right) = {x^2} + k\notag\end{equation}
+\begin{equation}f\left( {x,u} \right) = {x^2} - u = 0\notag\end{equation}
+\begin{equation}\nabla f = \left( {\frac{\partial }{{\partial x}},\frac{\partial }{{\partial u}}} \right)\left( {{x^2} - u} \right) = \left( {2x, - 1} \right)\notag\end{equation}
+
+<img src="MOC-4.png" alt="Spaces" class="imgcenter" width="45%">
+
+	<div style="text-align: center;">
+		<em><strong>Figure MOC-4</strong>.  Normal vector field for quadratic curves.</em>
+	</div>
+Notice the normal field (independent of $k$) still aligns with the normal to curves having different values of $k$ (moving the “surface” vertically).  Below is a 2D version of a cubic function:
+
+\begin{equation}u\left( x \right) = {x^3} + k\notag\end{equation}
+\begin{equation}f\left( {x,u} \right) = {x^3} + k - u = 0\notag\end{equation}
+\begin{equation}\nabla f = \left( {\frac{\partial }{{\partial x}},\frac{\partial }{{\partial u}}} \right)\left( {{x^3} - u} \right) = \left( {2{x^2}, - 1} \right)\notag\end{equation}
+
+<img src="MOC-5.png" alt="Spaces" class="imgcenter" width="45%">
+
+	<div style="text-align: center;">
+		<em><strong>Figure MOC-5</strong>.  Normal vector field for cubic curves.</em>
+	</div>
+Again the normal field (independent of $k$) still aligns with the normal to curves having different values of $k$ (moving the “surface” vertically).
+</div>
+  </div> 
+<!-- End accordion-->
+ 
+ <p>We have shown that the vector $V$ is normal to $\nabla f$, the gradient of the surface, and that gradient itself is normal to the surface, <u>requiring </u>$V$<u> to be tangent</u> to the surface at the point $p\left( {x,y,u} \right)$ in question.  Now the vector (field)  <br>
+
+\begin{equation}V = \left( {a\left( {x,y,u} \right),b\left( {x,y,u} \right),c\left( {x,y,u} \right)} \right)\notag\end{equation}</p>
+
+<p>has a value and orientation at all points in the surface of $u\left( {x,y} \right)$, so we can construct a curve $\gamma $ lying in the surface that passes through a point whose tangent vector is given by $V$ at that point.  We will call this a <em>characteristic</em> curve parameterized as $\gamma \left( s \right) = \left( {x\left( s \right),y\left( s \right),u\left( s \right)} \right)$.  <u>The surface embodying the solution to the FOPDE is described by the union of all such characteristic curves.</u>  </p>
+<p>A curve created by a vector field is called an <em>integral curve</em> of the vector field $V$.  In later chapters we will see how to generate such curves from a given vector field.  For concreteness we can represent one such characteristic curve parametrically as </p>
+
+\begin{equation}\gamma \left( s \right) = \left( {x\left( s \right),y\left( s \right),u\left( s \right)} \right)\notag\end{equation}
+
+  whose tangent is given by
+
+\begin{equation}\dot \gamma \left( s \right) = \left( {\frac{{dx}}{{ds}},\frac{{dy}}{{ds}},\frac{{du}}{{ds}}} \right) \equiv V\left( s \right)\notag\end{equation}
+
+shown in the figure below.
+	<img src="MOC-6.png" alt="Spaces" class="imgcenter" width="40%">
+	<figcaption><strong>Figure MOC-6</strong>  Tangent vector to curve in a surface and surface normal vector.</figcaption>
+
+<p><strong>NOTE</strong>:  We use the symbol &ldquo;$s$&rdquo; as the parameter throughout this section (and often in applying the MOC subsequently) but it is not necessarily interpretable geometrically as an arc-length, though tempting to do so.  In subsequent chapters the symbol used for a parameter for a curve may or may not be physically (geometrically) interpretable. </p>
+
+<p>To place this curve mathematically into our surface we demand</p>
+
+\begin{equation}\left( {\frac{{dx}}{{ds}},\frac{{dy}}{{ds}},\frac{{du}}{{ds}}} \right) = \left( {a\left( {x\left( s \right),y\left( s \right),u\left( s \right)} \right),b\left( {x\left( s \right),y\left( s \right),u\left( s \right)} \right),c\left( {x\left( s \right),y\left( s \right),u\left( s \right)} \right)} \right)\notag\end{equation}
+  Thus
+  \begin{equation}\frac{{dx}}{{ds}} = a\left( {x,y,u} \right),\;\;\frac{{dy}}{{ds}} = b\left( {x,y,u} \right),\;\;\frac{{du}}{{ds}} = c\left( {x,y,u} \right)\notag\end{equation}
+  
+These can be solved together, ultimately eliminating the parameter among them, to produce a solution to the FOPDE.  An alternative representation is 
+
+\begin{equation}\frac{{dx}}{a} = \frac{{dy}}{b} = \frac{{du}}{c} = ds\notag\end{equation}<br>
+  or simply
+\begin{equation}\frac{{dx}}{a} = \frac{{dy}}{b} = \frac{{du}}{c}\notag\end{equation}
+which can be solved without involving the parameter $s$.  The latter are called the <em>Lagrange–Charpit</em> equations.
+
+<p align="center"><strong>Summary of Process</strong></p>
+
+The process of applying MoC to a FOPDE can be describe as follows, with a non-homogeneous linear example illustrating each step.  Consider this simple FOPDE for illustrative purposes:
+
+\begin{equation}\frac{{\partial u}}{{\partial x}} + \frac{{\partial u}}{{\partial y}} = 2\notag\end{equation}
+
+1.  Express the FOPDE as a set of ODEs, one for each independent variable ($p$ of them) and one for (each) dependent variable ($q$ of them), producing $p + q = n$ coupled first order ODEs or &ldquo;multi-ratios.&rdquo; If using the parametric process they are express in terms of &ldquo;$s$,&rdquo; a parameter.
+
+
+\begin{equation}\frac{{dx}}{1} = \frac{{dy}}{1} = \frac{{du}}{2} = ds\notag\end{equation}
+  or
+  \begin{equation}\frac{{dx}}{1} = \frac{{dy}}{1} = \frac{{du}}{2}\notag\end{equation}
+
+2.  Solve them pairwise, generating $n - 1$ equations and associated integration &ldquo;constants&rdquo; (we call them A, B,…) that represent $n - 1$ <em>characteristic curves</em>, lying in a solution surface.
+
+
+Using the non-parametric process, we easily obtain:
+  \begin{equation}x = y + A\notag\end{equation}
+  \begin{equation}2x = u + C\notag\end{equation}
+Using the parametric process, we obtain:
+  \begin{equation}x = s + A'\notag\end{equation}
+  \begin{equation}y = s + B'\notag\end{equation}
+  \begin{equation}u = 2s + C'\notag\end{equation}
+
+3.  Eliminate the parameter $s$ between them if the parametric process was used.
+
+\begin{equation}{\text{x}} = {\text{s}} + {\text{A'}} \to {\text{s}} = {\text{x}} - {\text{A'}}\notag\end{equation}
+
+so
+
+\begin{equation}y = x - A' + B' \equiv x - A\notag\end{equation}
+\begin{equation}u = 2x - 2A' + C' \equiv 2x - C\notag\end{equation}
+
+These are identical to those found using the non-parametric process, with constants conveniently redefined.
+
+4.  In the case of an inhomogeneous PDE one of these curves will contain the dependent variable, along with an integration constant (say, $C$).  The solution is then found by setting $C = C\left( {A,B, \ldots } \right)$.
+
+\begin{equation}C = C\left( A \right) = 2x - u\notag\end{equation}
+
+So
+
+\begin{equation}u = 2x - C\left( A \right) = 2x + f\left( {x - y} \right)\notag\end{equation}
+
+for some (any!) function $f\left( {x - y} \right)$.
+
+5.  Solve for $u$ and we have the <u>general</u> solution.  You can always (and should) test it in the original PDE as follows:
+
+Let $g \equiv x - y$ so the solution looks like 
+
+\begin{equation}u = 2x + f\left( g \right)\notag\end{equation}
+
+To test insert into the PDE and evaluate using the chain rule:
+
+\begin{equation}\left( {2 + \frac{{\partial f}}{{\partial g}}\frac{{\partial g}}{{\partial x}}} \right) + \left( {\frac{{\partial f}}{{\partial g}}\frac{{\partial g}}{{\partial y}}} \right) \stackrel{?}{=} 2\notag\end{equation}
+
+Applying the explicit form for $g$:
+
+\begin{equation}\left( {2 + \frac{{\partial f}}{{\partial g}}1} \right) + \left( { - \frac{{\partial f}}{{\partial g}}1} \right) = 2\;\;\color{blue}\blacksquare  \notag\end{equation}
+
+<!-- Bullet comments follow -->
+<div>
+  <div id="block1">•</div>
+  <div id="block2">
+Note the function $f$ may also contain the dependent variable $u$ (see Example __ below). To get an explicit solution (if at all possible) you will need to assume a specific form for $f$, necessary also to enable matching of an initial/boundary condition.
+  </div>
+  <div id="block1">•</div>
+  <div id="block2">
+In the case of a homogeneous FOPDE the dependent variable will not appear in the solution explicitly.  Indeed, one of the <em>Lagrange–Charpit</em> equations will contain the absurd ratio </li>
+  </div>
+<!-- End bullet comments-->
+
+\begin{equation}\frac{{du}}{0}\notag\end{equation}
+interpretable only if $du = 0$ so we must set $u = C$ for some constant or &ldquo;invariant.&rdquo; The general solution can then be written as $u = C\left( {A,B, \ldots } \right)$ and evaluated as above.
+
+
+6.	Applying initial or boundary conditions will narrow down the function to a specific characteristic (solution) surface.
+
+If our problem also required a boundary condition of, say, $u\left( {x,0} \right) = 5x$, then </p>
+\begin{equation}u\left( {x,0} \right) = 2x + f\left( {x - 0} \right) = 5x \to f\left( {x,0} \right) = 3x\notag\end{equation}
+This can be achieved by setting $f\left( g \right) = 3g$, so
+\begin{equation}u = 2x + 3\left( {x - y} \right)\notag\end{equation}
+OTOH, if our BC was $u\left( {x,0} \right) = {x^2}$ then a solution would be found for $f\left( g \right) = {g^2} - 2g$ 
+
+<!--Box follows-->
+<p style="padding: 15px; border: 2px solid black;"><!-- start box-->
+Check:  $f\left( g \right) = {g^2} - 2g = {\left( {x - y} \right)^2} - 2\left( {x - y} \right)$ 
+enabling 
+\begin{equation}u\left( {x,0} \right) = 2x - f\left( g \right){|_{y = 0}} = 2x - {\left( x \right)^2} - 2\left( x \right) = {x^2}\;\;\color{blue}\blacksquare\notag\end{equation}
+</p><!-- end box-->
+
+leading to
+  \begin{equation}u = 2x + {\left( {x - y} \right)^2} - 2\left( {x - y} \right)\notag\end{equation}
+
+
+In the accompanying appendices we provide examples using MOC to treat various forms of FOPDE with accompanying figures showing "characteristic curves" in the independent variable space.
+	<!-- END MJ-rendering--> 
+
+
+
+
+
+
+
+<!--
+
+<button class="accordion"><strong>What about even-degree forms?</strong></button>
+<div class="panel">
+	<p style="padding: 10px; border: 1px solid black;">
+
+Content goes here. 
+
+	</p>
+</div>
+-->    </p>
+</div> 														
+	<!-- END MJ-rendering--> 
+
+	<div class="titlebar">										<!-- BEGIN BOTTOM titlebar-->
+		<ul>
+			<li><a href="Previous test.html"><button> PREVIOUS </button></a></li>
+			<li style="float: right;"><a href="Next test.html"><button> NEXT </button></a></li>
+			<p style="font-family: Times; color: firebrick; font-size: 20px; margin: 5px; padding: 0px;"><strong>End of Section 1.1</strong></p>
+		</ul>
+	</div>														<!-- END BOTTOM titlebar -->
+
+
+	<div class="footer">										<!-- BEGIN .footer -->
+			<h1 style="color: #ffffff00; text-align: center;"><em>Spacer</em></h1><!--Transparent spacer -->
+			<ul>
+				<li>
+					<a href="#Copyright" style="color: yellow; text-decoration: none;">
+						&copy;  John E. LaSala and Bruce G. Oldaker
+					</a>
+				</li>
+			</ul>
+	</div>														<!-- END .footer -->
+
+	</div> 														<!-- END .content--> 
+</div>															<!-- END .container -->
+
+<!-- ************************************BEGIN JavaScripts***************************************** -->
+<script>
+/* Loop through all dropdown buttons to toggle between hiding and showing its dropdown content 
+   This allows the user to have multiple dropdowns without any conflict */
+var dropdown = document.getElementsByClassName("dropdown-btn");
+var i;
+
+for (i = 0; i < dropdown.length; i++) {
+  dropdown[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var dropdownContent = this.nextElementSibling;
+    if (dropdownContent.style.display === "block") {
+      dropdownContent.style.display = "none";
+    } else {
+      dropdownContent.style.display = "block";
+    }
+  });
+}
+</script>
+<script>
+// BEGIN JavaScript for accordion open and close //
+var acc = document.getElementsByClassName("accordion");
+var i;
+for (i = 0; i < acc.length; i++) {
+  acc[i].addEventListener("click", function() {
+    // Toggle between adding and removing the "active" class, to highlight the button that controls the panel //
+    this.classList.toggle("active");
+    // Toggle between hiding and showing the active panel //
+    var panel = this.nextElementSibling;
+    if (panel.style.display === "block") {
+      panel.style.display = "none";
+    } else {
+      panel.style.display = "block";
+    }
+  });
+}
+// END JavaScript for accordion open and close //
+</script>
+<!-- ************************************END JavaScripts***************************************** -->
+</body>
+</html> 
